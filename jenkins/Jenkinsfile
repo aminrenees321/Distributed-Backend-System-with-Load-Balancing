@@ -1,0 +1,23 @@
+pipeline {
+  agent any
+
+  stages {
+    stage("Checkout") {
+      steps {
+        git url: 'https://github.com/yourrepo.git'
+      }
+    }
+
+    stage("Build") {
+      steps {
+        sh 'docker-compose build'
+      }
+    }
+
+    stage("Deploy") {
+      steps {
+        sh 'docker-compose up -d'
+      }
+    }
+  }
+}
